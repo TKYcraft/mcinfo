@@ -11,4 +11,5 @@ RUN pnpm install --frozen-lockfile
 COPY ./app .
 RUN pnpm build
 
-CMD ["pnpm", "dev"]
+# イメージは本番用のサーバー（next start）で動かす。開発サーバーは compose.yaml から起動する
+CMD ["pnpm", "start"]
