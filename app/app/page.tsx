@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 
 interface Player {
@@ -17,7 +17,16 @@ interface ServerStatus {
   players: Player[];
 }
 
+// useSearchParams() を使う部分は Suspense の中に置く（置かないと next build のプリレンダリングが失敗する）
 export default function Page() {
+  return (
+    <Suspense>
+      <ServerStatusPage />
+    </Suspense>
+  );
+}
+
+function ServerStatusPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const hostFromQuery = searchParams.get('host');

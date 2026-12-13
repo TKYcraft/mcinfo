@@ -2,8 +2,11 @@ services:
   app:
     build: .
     container_name: mcinfo_front
+    # ソースをマウントして開発サーバーで動かす（ローカル開発用）
+    command: ["pnpm", "dev"]
     ports:
-      - "3000:3000"
+      # 開発サーバーは LAN に公開しない
+      - "127.0.0.1:3000:3000"
     volumes:
       - ./app:/app
       - /app/node_modules
